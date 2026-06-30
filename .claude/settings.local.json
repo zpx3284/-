@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(python3 -c ' *)",
+      "Bash(where python *)",
+      "Bash(/c/Users/zpx32/AppData/Local/Programs/Python/Python*/python.exe --version)",
+      "Bash(pip3 install *)",
+      "Bash(powershell -c \"\nAdd-Type -AssemblyName System.IO.Compression.FileSystem\n\\\\$zip = [System.IO.Compression.ZipFile]::OpenRead\\('C:\\\\Users\\\\zpx32\\\\Desktop\\\\博客\\\\文本.docx'\\)\n\\\\$entry = \\\\$zip.GetEntry\\('word/document.xml'\\)\n\\\\$stream = \\\\$entry.Open\\(\\)\n\\\\$reader = New-Object System.IO.StreamReader\\(\\\\$stream\\)\n\\\\$xml = \\\\$reader.ReadToEnd\\(\\)\n\\\\$reader.Close\\(\\)\n\\\\$zip.Dispose\\(\\)\n\n[\\\\xml]\\\\$doc = \\\\$xml\n\\\\$ns = New-Object System.Xml.XmlNamespaceManager\\(\\\\$doc.NameTable\\)\n\\\\$ns.AddNamespace\\('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'\\)\n\\\\$paragraphs = \\\\$doc.SelectNodes\\('//w:p', \\\\$ns\\)\nforeach \\(\\\\$p in \\\\$paragraphs\\) {\n    \\\\$text = ''\n    foreach \\(\\\\$t in \\\\$p.SelectNodes\\('.//w:t', \\\\$ns\\)\\) {\n        \\\\$text += \\\\$t.InnerText\n    }\n    if \\(\\\\$text.Trim\\(\\) -ne ''\\) { Write-Output \\\\$text }\n}\n\")",
+      "Bash(powershell -NoProfile -Command \"\nAdd-Type -AssemblyName System.IO.Compression.FileSystem\n\\\\$zip = [System.IO.Compression.ZipFile]::OpenRead\\('C:\\\\\\\\Users\\\\\\\\zpx32\\\\\\\\Desktop\\\\\\\\博客\\\\\\\\文本.docx'\\)\n\\\\$entry = \\\\$zip.GetEntry\\('word/document.xml'\\)\n\\\\$stream = \\\\$entry.Open\\(\\)\n\\\\$reader = New-Object System.IO.StreamReader\\(\\\\$stream\\)\n\\\\$xml = \\\\$reader.ReadToEnd\\(\\)\n\\\\$reader.Close\\(\\)\n\\\\$zip.Dispose\\(\\)\n\n\\\\$doc = New-Object System.Xml.XmlDocument\n\\\\$doc.LoadXml\\(\\\\$xml\\)\n\\\\$ns = New-Object System.Xml.XmlNamespaceManager\\(\\\\$doc.NameTable\\)\n\\\\$ns.AddNamespace\\('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'\\)\n\\\\$paragraphs = \\\\$doc.SelectNodes\\('//w:p', \\\\$ns\\)\nforeach \\(\\\\$p in \\\\$paragraphs\\) {\n    \\\\$text = ''\n    foreach \\(\\\\$t in \\\\$p.SelectNodes\\('.//w:t', \\\\$ns\\)\\) {\n        \\\\$text += \\\\$t.InnerText\n    }\n    if \\(\\\\$text.Trim\\(\\) -ne ''\\) { Write-Output \\\\$text }\n}\n\")",
+      "Bash(powershell -NoProfile -Command ' *)",
+      "Bash(iconv -f utf-8 -t utf-8)",
+      "Bash(powershell -NoProfile -Command \"\n[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\nAdd-Type -AssemblyName System.IO.Compression.FileSystem\n\\\\$zip = [System.IO.Compression.ZipFile]::OpenRead\\('C:\\\\\\\\Users\\\\\\\\zpx32\\\\\\\\Desktop\\\\\\\\博客\\\\\\\\第一篇博客.docx'\\)\n\\\\$entry = \\\\$zip.GetEntry\\('word/document.xml'\\)\n\\\\$stream = \\\\$entry.Open\\(\\)\n\\\\$reader = New-Object System.IO.StreamReader\\(\\\\$stream, [System.Text.Encoding]::UTF8\\)\n\\\\$xml = \\\\$reader.ReadToEnd\\(\\)\n\\\\$reader.Close\\(\\)\n\\\\$zip.Dispose\\(\\)\n\n\\\\$doc = New-Object System.Xml.XmlDocument\n\\\\$doc.LoadXml\\(\\\\$xml\\)\n\\\\$ns = New-Object System.Xml.XmlNamespaceManager\\(\\\\$doc.NameTable\\)\n\\\\$ns.AddNamespace\\('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'\\)\n\\\\$paragraphs = \\\\$doc.SelectNodes\\('//w:p', \\\\$ns\\)\nforeach \\(\\\\$p in \\\\$paragraphs\\) {\n    \\\\$text = ''\n    foreach \\(\\\\$t in \\\\$p.SelectNodes\\('.//w:t', \\\\$ns\\)\\) {\n        \\\\$text += \\\\$t.InnerText\n    }\n    if \\(\\\\$text.Trim\\(\\) -ne ''\\) { Write-Output \\\\$text }\n}\n\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
