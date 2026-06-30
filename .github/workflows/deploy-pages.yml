@@ -1,0 +1,53 @@
+name: Deploy static site to GitHub Pages
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# 必须权限，否则无法发布Pages
+permissions:
+  contents:
+ read
+  pages:
+ write
+  id-token:
+ write
+
+# 并发限制，防止多次部署冲突
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-
+latest
+    steps:
+      # 1. 拉取你仓库全部代码
+      - name:
+ Checkout repository
+        uses:
+ actions/checkout@v4
+
+      # 2. 初始化Pages部署环境
+      - name:
+ Setup Pages
+        uses: actions/configure-
+pages@v4
+
+      # 3. 上传仓库根目录全部静态文件（你的照片墙HTML/图片/音频）
+      - name:
+ Upload static root files
+        uses: actions/upload-pages-
+artifact@v3
+        with:
+          path: '.'
+
+      # 4. 正式发布到GitHub Pages线上站点
+      - name:
+ Deploy to GitHub Pages
+        id:
+ deployment
+        uses: actions/deploy-
+pages@v4
